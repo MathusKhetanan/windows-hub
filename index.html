@@ -9,6 +9,18 @@
 <meta property="og:title" content="ศูนย์รวมคำสั่ง Windows">
 <meta property="og:description" content="คำสั่งล้างเครื่อง ซ่อม Windows แก้ตามอาการ กดคัดลอกได้ทันที พร้อมลิงก์โหลด Windows ของแท้">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mathuskhetanan.github.io/windows-hub/">
+<meta property="og:image" content="https://mathuskhetanan.github.io/windows-hub/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mathuskhetanan.github.io/windows-hub/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a1817">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;800&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -38,6 +50,7 @@ button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outl
 .lede{font-size:18px;color:var(--mute);margin-top:16px;max-width:34em}
 .pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .pre button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#inst{margin-top:20px}
 .how{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .how b{color:var(--cl)}
 kbd{font-family:"JetBrains Mono",monospace;font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--bg)}
@@ -167,6 +180,7 @@ footer{font-size:14px;color:var(--mute)}
         <button type="button" data-p="net">เน็ตมีปัญหา</button>
         <button type="button" data-p="all">ทั้งหมดในคลัง</button>
       </div>
+      <button type="button" id="inst" class="solid" hidden>ติดตั้งเป็นแอป ใช้ได้แม้ไม่มีเน็ต</button>
       <div class="how">วิธีรัน: กด <kbd>Win</kbd> + <kbd>X</kbd> เลือก <b>Terminal (Admin)</b> หรือ <b>Windows PowerShell (Admin)</b> แล้วคลิกขวาเพื่อวางสคริปต์ กด <kbd>Enter</kbd></div>
     </div>
     <div class="term" aria-label="สคริปต์ที่เลือก">
@@ -261,7 +275,7 @@ footer{font-size:14px;color:var(--mute)}
 </section>
 </main>
 
-<footer class="band"><div class="wrap">ใช้กับ Windows 10 และ 11 · Windows 10 สิ้นสุดการซัพพอร์ตตั้งแต่ 14 ต.ค. 2025 แนะนำให้อัปเกรดเป็น Windows 11 ถ้าเครื่องรองรับ · <a href="https://github.com/MathusKhetanan/windows-hub/issues/new" target="_blank" rel="noopener">เสนอคำสั่งเพิ่มหรือแจ้งคำสั่งที่ใช้ไม่ได้</a> · <a href="https://github.com/MathusKhetanan/windows-hub" target="_blank" rel="noopener">ดูโค้ดบน GitHub</a></div></footer>
+<footer class="band"><div class="wrap">ใช้กับ Windows 10 และ 11 · เคยเปิดหน้านี้ครั้งหนึ่งแล้ว ครั้งต่อไปเปิดได้แม้ไม่มีเน็ต · Windows 10 สิ้นสุดการซัพพอร์ตตั้งแต่ 14 ต.ค. 2025 แนะนำให้อัปเกรดเป็น Windows 11 ถ้าเครื่องรองรับ · <a href="https://github.com/MathusKhetanan/windows-hub/issues/new/choose" target="_blank" rel="noopener">เสนอคำสั่งเพิ่มหรือแจ้งคำสั่งที่ใช้ไม่ได้</a> · <a href="https://github.com/MathusKhetanan/windows-hub" target="_blank" rel="noopener">ดูโค้ดบน GitHub</a></div></footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -559,6 +573,10 @@ function start(d){
   route();
 }
 addEventListener('hashchange',route);
+if(location.hostname.endsWith('github.io')&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#inst').hidden=false});
+$('#inst').addEventListener('click',async()=>{if(!ip)return;ip.prompt();try{await ip.userChoice}catch(e){}ip=null;$('#inst').hidden=true});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;toast('ติดตั้งแล้ว เปิดได้จากเมนู Start')});
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

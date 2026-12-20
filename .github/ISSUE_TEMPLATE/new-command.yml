@@ -1,0 +1,64 @@
+name: เสนอคำสั่งใหม่
+description: เสนอคำสั่ง PowerShell ที่อยากให้เพิ่มในเว็บ
+title: "[เสนอคำสั่ง] "
+labels: ["เสนอคำสั่ง"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ขอบคุณที่ช่วยเสนอคำสั่ง ทุกคำสั่งจะถูกตรวจก่อนขึ้นเว็บ
+        **ไม่รับ:** คำสั่งที่ดาวน์โหลดสคริปต์จากเว็บอื่นมารัน (เช่น `irm ... | iex`) ตัวแครก หรือโปรแกรม Activate เถื่อน
+  - type: input
+    id: title
+    attributes:
+      label: ชื่อคำสั่ง
+      description: สั้น ๆ ว่าใช้ทำอะไร
+      placeholder: เช่น ล้างแคช Microsoft Teams
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: คำสั่ง
+      description: คำสั่งที่รันใน PowerShell ได้ ถ้ามีหลายบรรทัดใส่ได้เลย
+      render: powershell
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: คำสั่งนี้ทำอะไร ใช้แก้ปัญหาอะไร
+      description: อธิบายให้คนที่ไม่รู้เรื่องคอมเข้าใจ บอกด้วยถ้ามีอะไรที่ต้องระวัง
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: หมวด
+      options:
+        - เตรียมก่อนเริ่ม
+        - ล้างไฟล์ขยะ
+        - ซ่อมระบบ
+        - ความปลอดภัย
+        - อินเทอร์เน็ต
+        - เพิ่มความเร็ว
+        - ปรับแต่ง Windows
+        - อัปเดตโปรแกรม
+        - ข้อมูลเครื่อง
+    validations:
+      required: true
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: ต้องรู้ก่อนรัน
+      options:
+        - label: ต้องเปิด PowerShell แบบ Admin
+        - label: ต้องรีสตาร์ทเครื่องถึงจะมีผล
+        - label: ต้องแก้ข้อความในคำสั่งก่อนรัน หรือคำสั่งจะถามให้ตอบ
+  - type: input
+    id: tested
+    attributes:
+      label: ทดสอบกับ Windows รุ่นไหนแล้ว
+      placeholder: เช่น Windows 11 24H2
+    validations:
+      required: true

@@ -1,0 +1,39 @@
+name: แจ้งคำสั่งที่ใช้ไม่ได้
+description: รันคำสั่งจากเว็บแล้วขึ้นข้อความแดง หรือไม่ได้ผลตามที่เขียนไว้
+title: "[คำสั่งใช้ไม่ได้] "
+labels: ["คำสั่งใช้ไม่ได้"]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: คำสั่งไหน
+      description: ชื่อคำสั่งในเว็บ หรือวางลิงก์ที่ได้จากปุ่ม “ลิงก์”
+      placeholder: เช่น ล้างคิวปริ้นเตอร์ค้าง
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: ข้อความที่ขึ้น
+      description: คัดลอกข้อความสีแดงทั้งหมดมาวาง หรือแนบภาพหน้าจอ
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: admin
+    attributes:
+      label: เปิด PowerShell แบบไหน
+      options:
+        - แบบ Admin (Run as administrator)
+        - แบบธรรมดา
+        - ไม่แน่ใจ
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows รุ่นไหน
+      description: กด Win + R พิมพ์ winver แล้ว Enter จะเห็นรุ่นและ Build
+      placeholder: เช่น Windows 11 Home 24H2
+    validations:
+      required: true
