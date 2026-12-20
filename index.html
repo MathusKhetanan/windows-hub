@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ศูนย์รวมคำสั่ง Windows</title>
+<meta name="claude:search" content="หน้ารวมคำสั่ง PowerShell แยกเป็นหมวด ล้างไฟล์ขยะ ซ่อมระบบ ความปลอดภัย อินเทอร์เน็ต เพิ่มความเร็ว อัปเดตโปรแกรม และดูข้อมูลเครื่อง Windows กดคัดลอกได้ทีละคำสั่ง ทั้งหมวด หรือทั้งหมด มีตัวช่วยแก้ปัญหาตามอาการ รวมปุ่มลัด Windows แยกหมวด เช่น เครื่องช้า เน็ตใช้ไม่ได้ ปริ้นเตอร์ค้าง และคู่มือลง Windows ใหม่พร้อมปุ่มเข้าเมนูบูตของแต่ละยี่ห้อ พร้อมตัวรวมสคริปต์ที่เลือกคำสั่งแล้วได้สคริปต์เดียว ลิงก์ดาวน์โหลด Windows และเครื่องมือจากเว็บทางการ และตัวสร้างคำสั่ง winget สำหรับติดตั้งโปรแกรมหลายตัวพร้อมกัน หน้าตาเป็นพื้นชมพูอ่อนกับหน้าต่างเทอร์มินัลสีเข้ม คล้ายชุดเครื่องมือช่างคอมหรือ cheat sheet">
+<meta name="description" content="รวมคำสั่งล้างเครื่อง ซ่อม Windows แก้เน็ต แก้ปริ้นเตอร์ค้าง แยกหมวด กดคัดลอกได้ทันที พร้อมลิงก์ดาวน์โหลด Windows 11 ของแท้ คู่มือลง Windows ใหม่ และปุ่มลัดที่ควรรู้">
+<meta property="og:title" content="ศูนย์รวมคำสั่ง Windows">
+<meta property="og:description" content="คำสั่งล้างเครื่อง ซ่อม Windows แก้ตามอาการ กดคัดลอกได้ทันที พร้อมลิงก์โหลด Windows ของแท้">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;800&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ebe7);--mute:light-dark(#5a4d49,#c9b9b3);--teal:light-dark(#0d7680,#5cc3cb);--cl:light-dark(#990f3d,#ff8aa6);--card:light-dark(#fff,#271d19);--line:light-dark(#efc8bd,#3d2f29);--band:light-dark(#fff,#140f0d);--term:#111a1c;--tink:#e3eeee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Libre Franklin","IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Franklin","IBM Plex Sans Thai",sans-serif;font-weight:800;margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.25}
+h3{font-size:17px;line-height:1.4;font-weight:700}
+p{margin:0}
+a{color:var(--teal)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;padding:8px 16px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.solid{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lede{font-size:18px;color:var(--mute);margin-top:16px;max-width:34em}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pre button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.how{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.how b{color:var(--cl)}
+kbd{font-family:"JetBrains Mono",monospace;font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--bg)}
+.term{background:var(--term);color:var(--tink);border-radius:14px;box-shadow:0 24px 48px -20px rgba(60,10,20,.45);overflow:hidden;display:flex;flex-direction:column;min-height:440px}
+.tbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1d2a2d;font-size:13px;color:#a9bcbd}
+.tbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#3b4b4e}
+.term pre{margin:0;padding:18px;white-space:pre-wrap;font-size:13.5px;line-height:1.7;flex:1;max-height:440px;overflow:auto}
+.term .cm{color:#7fa5a8}.term .ad{color:#ff9db5}
+.tfoot{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #24363a;flex-wrap:wrap}
+.tfoot small{flex:1;color:#a9bcbd;font-size:13px}
+.tfoot button{border-color:#5cc3cb;color:#e3eeee}
+.tfoot .solid{background:#5cc3cb;color:#0d1416}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 0 max(5vw,16px)}
+nav a{flex:none;color:inherit;text-decoration:none;padding:13px 14px;font-weight:600;font-size:15px}
+nav a:hover{color:var(--teal)}
+
+/* commands */
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.head p{color:var(--mute);max-width:40em;margin-top:6px}
+#q{width:100%;min-height:44px;font-size:16px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.cats button{border-color:var(--line);background:var(--card);font-weight:500;font-size:15px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.cmd header{display:flex;gap:8px;align-items:start;justify-content:space-between}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.tag{font-size:13px;line-height:1;padding:5px 8px;border-radius:99px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.tag.a{background:var(--cl);color:#fff}
+:root[data-theme=dark] .tag.a{color:#1c1512}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tag.a{color:#1c1512}}
+.cmd p{font-size:15px;color:var(--mute)}
+.cmd p.w{color:var(--cl);font-size:14px}
+.cmd pre{margin:0;white-space:pre-wrap;background:var(--term);color:var(--tink);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6}
+.act{display:flex;gap:8px;margin-top:auto}
+.act button{flex:1;font-size:15px}
+.add[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;width:min(100%,560px)}.tools input{flex:1 1 220px}.tools button{flex:none}
+.grp{margin-bottom:40px}.grp:last-child{margin-bottom:0}
+.gh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.gh h3{font-size:clamp(20px,2.4vw,26px)}.gh h3 span{font-family:"IBM Plex Sans Thai",sans-serif;font-weight:400;color:var(--mute);font-size:15px;margin-left:10px}
+.gh div{display:flex;flex-wrap:wrap;gap:8px}.gh button{font-size:15px}
+.sym{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.symlist{display:flex;flex-direction:column;gap:6px}
+.symlist button{text-align:start;border-color:var(--line);background:var(--bg);font-weight:600}
+.symlist button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sh h3{font-size:clamp(22px,2.6vw,30px)}.sh p{color:var(--mute);margin-top:6px;max-width:44em}
+.sb{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.sb button{font-size:15px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.steps h4{margin:4px 0 4px;font-size:17px;line-height:1.4}.steps p{color:var(--mute);font-size:15px}
+.steps pre{margin:8px 0 0;white-space:pre-wrap;background:var(--term);color:var(--tink);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6}
+.steps .cp{font-size:15px}
+.steps.big li{grid-template-columns:44px minmax(0,1fr);padding:20px 0}.steps.big li::before{width:44px;height:44px;font-size:18px;background:var(--cl);color:#fff}
+.steps.big h4{font-size:20px}.steps.big p{font-size:16px;max-width:52em}
+.keys{border-collapse:collapse;margin-top:12px;min-width:100%;font-size:15px}
+.keys th,.keys td{text-align:start;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}
+.keys th{font-weight:700}.keys td:first-child{font-weight:600}
+.cmd.hl{outline:3px solid var(--cl);outline-offset:3px}
+.act .lk{flex:none}
+@media(max-width:700px){.sym{grid-template-columns:minmax(0,1fr)}.symlist{flex-direction:row;flex-wrap:wrap}.steps li{grid-template-columns:36px minmax(0,1fr)}.steps li>.cp{grid-column:2}}
+.top6{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:36px}
+.kc{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:4px}
+.kc .kk{margin-bottom:10px}.kc kbd{font-size:14px;padding:4px 8px;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.kc b{font-size:17px}.kc span{font-size:14px;opacity:.8}
+.kk{display:flex;flex-wrap:wrap;align-items:center;gap:3px}.kk i{font-style:normal;color:var(--mute);font-size:13px}.kc .kk i{color:inherit;opacity:.7}
+.kk kbd{font-size:14px;font-weight:600;background:var(--card);padding:3px 8px;white-space:nowrap}
+.kgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,3vw,40px)}
+.kgroups h3{font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.kr{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.kr p{font-size:15px}
+#kq{width:min(100%,340px);min-height:44px;font-size:16px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+@media(max-width:420px){.kr{grid-template-columns:minmax(0,1fr);gap:4px}}
+.empty{padding:32px;text-align:center;color:var(--mute)}
+
+/* downloads */
+.dl{background:var(--band)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,3vw,40px)}
+.groups h3{font-size:20px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.row b{font-weight:700}
+.row span{grid-column:1;font-size:14px;color:var(--mute)}
+.row a{grid-row:1/3;grid-column:2;font-weight:600;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:4px}
+.row small{font-size:13px;color:var(--teal)}
+.note{margin-top:28px;padding:16px 18px;border-left:4px solid var(--cl);background:var(--bg);border-radius:0 10px 10px 0;font-size:15px}
+
+/* winget */
+.wg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px}
+.apps label{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;font-size:15px}
+.apps label:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--card))}
+.apps input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.apps em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.wg .term{min-height:320px;position:sticky;top:64px}
+.wg .term pre{max-height:360px}
+
+/* safety */
+.safe{background:var(--ink);color:var(--bg)}
+.safe h2{color:var(--bg)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:24px}
+.rules b{display:block;font-size:18px;margin-bottom:6px;color:var(--teal)}
+.rules p{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+footer{font-size:14px;color:var(--mute)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:calc(100% - 32px)}
+#toast.on{opacity:1}
+@media(max-width:860px){.hero,.wg{grid-template-columns:minmax(0,1fr)}.term{min-height:300px}.wg .term{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>ล้างเครื่อง ซ่อม Windows และโหลดของแท้ ครบในหน้าเดียว</h1>
+      <p class="lede">เลือกชุดคำสั่ง แล้วกดคัดลอกไปวางใน PowerShell ได้ทันที หรือหยิบทีละคำสั่งจากคลังด้านล่างมารวมเป็นสคริปต์ของคุณเอง ทุกลิงก์ดาวน์โหลดพาไปเว็บทางการเท่านั้น</p>
+      <div class="pre" id="presets" role="group" aria-label="ชุดคำสั่งสำเร็จรูป">
+        <button type="button" data-p="basic">ล้างพื้นฐาน</button>
+        <button type="button" data-p="deep">ล้างลึก + ซ่อม</button>
+        <button type="button" data-p="fix">ซ่อมไฟล์ระบบ</button>
+        <button type="button" data-p="net">เน็ตมีปัญหา</button>
+        <button type="button" data-p="all">ทั้งหมดในคลัง</button>
+      </div>
+      <div class="how">วิธีรัน: กด <kbd>Win</kbd> + <kbd>X</kbd> เลือก <b>Terminal (Admin)</b> หรือ <b>Windows PowerShell (Admin)</b> แล้วคลิกขวาเพื่อวางสคริปต์ กด <kbd>Enter</kbd></div>
+    </div>
+    <div class="term" aria-label="สคริปต์ที่เลือก">
+      <div class="tbar"><div class="dots"><i></i><i></i><i></i></div><span>Administrator: Windows PowerShell</span></div>
+      <pre id="script"></pre>
+      <div class="tfoot"><small id="scount"></small><button type="button" id="clr">ล้างที่เลือก</button><button type="button" class="solid" id="cps">คัดลอกสคริปต์</button></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="ไปยังส่วน"><div class="scroll">
+  <a href="#symptoms">แก้ตามอาการ</a><a href="#commands">คลังคำสั่ง</a><a href="#get-windows">ดาวน์โหลด</a><a href="#reinstall">ลง Windows ใหม่</a><a href="#install">ติดตั้งโปรแกรม</a><a href="#shortcuts">ปุ่มลัด</a><a href="#safety">ข้อควรระวัง</a>
+</div></nav>
+
+<main>
+<section class="band dl" id="symptoms">
+  <div class="wrap">
+    <div class="head"><div><h2>เครื่องเป็นอะไร</h2><p>เลือกอาการ แล้วทำตามขั้นจากบนลงล่าง ลองใช้งานดูหลังทำแต่ละขั้น หายแล้วหยุดได้เลย</p></div></div>
+    <div class="sym">
+      <div class="symlist" id="symlist" role="group" aria-label="อาการ"></div>
+      <div id="sympanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="commands">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>คลังคำสั่ง</h2><p>ทุกคำสั่งรันใน PowerShell ได้ ป้ายสีแดงหมายถึงต้องเปิดแบบ Admin ป้าย “รันแยก” คือคำสั่งที่ต้องแก้ข้อความหรือตอบคำถามเอง จึงไม่ถูกรวมเข้าสคริปต์ กด “ใส่สคริปต์” เพื่อรวมไว้ในหน้าต่างด้านบน</p></div>
+      <div class="tools"><input id="q" type="search" placeholder="ค้นหา เช่น temp, dns, sfc" aria-label="ค้นหาคำสั่ง"><button type="button" class="solid" id="cpall">คัดลอกทุกคำสั่ง แยกหมวด</button></div>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="หมวดคำสั่ง"></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band dl" id="get-windows">
+  <div class="wrap">
+    <div class="head"><div><h2>ดาวน์โหลด Windows และเครื่องมือ</h2><p>ลิงก์ทั้งหมดไปที่เว็บของผู้พัฒนาโดยตรง ไม่ผ่านเว็บฝากไฟล์</p></div></div>
+    <div class="groups" id="groups"></div>
+    <p class="note">หน้านี้ไม่มีและจะไม่ลงตัวแครกหรือโปรแกรม Activate เถื่อน เพราะเป็นช่องทางติดมัลแวร์อันดับต้น ๆ ถ้าเครื่องมาพร้อม Windows แท้ คีย์จะฝังอยู่ใน BIOS และ Activate เองหลังติดตั้งใหม่ ดูคีย์ได้จากคำสั่ง “ดูคีย์ Windows ที่ฝังใน BIOS” ในคลังด้านบน</p>
+  </div>
+</section>
+
+<section class="band" id="reinstall">
+  <div class="wrap">
+    <div class="head"><div><h2>ลง Windows ใหม่ทีละขั้น</h2><p>ใช้เวลาราว 1–2 ชั่วโมง ไฟล์ทุกอย่างในไดรฟ์ C จะหายหมด ทำขั้นแรกให้ครบก่อนเริ่ม</p></div></div>
+    <ol class="steps big">
+      <li><div><h4>สำรองทุกอย่างที่หายแล้วเสียดาย</h4><p>คัดลอกไฟล์ใน Desktop, Documents, Pictures, Downloads ไปไว้ในฮาร์ดดิสก์ภายนอกหรือ OneDrive แล้วรัน <a href="#cmd-drvbak">สำรองไดรเวอร์</a> กับ <a href="#cmd-appbak">สำรองรายชื่อโปรแกรม</a> ถ้าไดรฟ์ถูกเข้ารหัสให้จด <a href="#cmd-bitlocker">รหัสกู้คืน BitLocker</a> ไว้ด้วย และเช็ก <a href="#cmd-key">คีย์ที่ฝังใน BIOS</a> ว่าเครื่องนี้เป็นรุ่น Home หรือ Pro</p></div></li>
+      <li><div><h4>ทำแฟลชไดรฟ์บูต</h4><p>ใช้แฟลชไดรฟ์ 8 GB ขึ้นไป (ข้อมูลในแฟลชจะถูกลบ) ดาวน์โหลด ISO จาก <a href="https://www.microsoft.com/software-download/windows11" target="_blank" rel="noopener">เว็บ Microsoft</a> เปิด <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> เลือก ISO ตั้ง Partition scheme เป็น GPT แล้วกด Start Rufus จะถามว่าจะข้ามการเช็ก TPM หรือบัญชีออนไลน์ไหม ติ๊กตามต้องการ</p></div></li>
+      <li><div><h4>บูตจากแฟลชไดรฟ์</h4><p>เสียบแฟลช เปิดเครื่องแล้วกดปุ่มเมนูบูตรัว ๆ ตามยี่ห้อด้านล่าง เลือกชื่อแฟลชที่ขึ้นต้นด้วย UEFI ถ้ากดไม่ทัน ให้เข้า Windows แล้วใช้ <a href="#cmd-recov">รีสตาร์ทเข้าโหมดซ่อม</a> เลือก Use a device</p>
+        <div class="scroll"><table class="keys"><thead><tr><th>ยี่ห้อ</th><th>เมนูบูต</th><th>เข้า BIOS</th></tr></thead><tbody id="bootkeys"></tbody></table></div></div></li>
+      <li><div><h4>ติดตั้ง</h4><p>เลือกภาษาและแป้นพิมพ์ กด Install ถ้าเครื่องมีคีย์ใน BIOS ให้กด “I don't have a product key” แล้วเลือกรุ่นให้ตรงกับเดิม Windows จะ Activate เองตอนต่อเน็ต เลือก Custom แล้วลบเฉพาะพาร์ทิชันของดิสก์ที่ลง Windows (ดู Disk 0 หรือขนาดดิสก์ให้แน่ใจ อย่าลบไดรฟ์เก็บข้อมูล) เลือกพื้นที่ว่าง แล้วกด Next</p></div></li>
+      <li><div><h4>หลังติดตั้งเสร็จ</h4><p>ต่อเน็ตแล้วกด Windows Update ซ้ำจนไม่มีอะไรเหลือ ติดตั้งไดรเวอร์จากเว็บผู้ผลิต หรือใช้ <a href="#cmd-drvrestore">ติดตั้งไดรเวอร์คืน</a> ลงโปรแกรมคืนด้วย <a href="#cmd-import">ติดตั้งโปรแกรมคืนจากไฟล์สำรอง</a> หรือใช้<a href="#install">ตัวเลือกโปรแกรมด้านล่าง</a> แล้วเช็ก <a href="#cmd-act">สถานะ Activate</a> และ <a href="#cmd-ext">เปิดแสดงนามสกุลไฟล์</a></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dl" id="install">
+  <div class="wrap">
+    <div class="head"><div><h2>ติดตั้งโปรแกรมทีเดียวด้วย winget</h2><p>ติ๊กโปรแกรมที่ต้องการ แล้วคัดลอกคำสั่งไปรันครั้งเดียว ติดตั้งให้ครบโดยไม่ต้องเข้าเว็บทีละตัว winget มีมาใน Windows 10/11 รุ่นใหม่อยู่แล้ว</p></div></div>
+    <div class="wg">
+      <div class="apps" id="apps"></div>
+      <div class="term">
+        <div class="tbar"><div class="dots"><i></i><i></i><i></i></div><span>Windows PowerShell</span></div>
+        <pre id="wgout"></pre>
+        <div class="tfoot"><small id="wcount"></small><button type="button" id="wall">เลือกทั้งหมด</button><button type="button" class="solid" id="cpw">คัดลอกคำสั่ง</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="shortcuts">
+  <div class="wrap">
+    <div class="head"><div><h2>ปุ่มลัด Windows ที่ควรรู้</h2><p>Win คือปุ่มโลโก้ Windows ข้าง Alt ปุ่มที่มีป้าย Windows 11 ใช้ไม่ได้ใน Windows 10</p></div>
+      <input id="kq" type="search" placeholder="ค้นหา เช่น จับภาพ, ภาษา, จอ" aria-label="ค้นหาปุ่มลัด"></div>
+    <div class="top6" id="top6"></div>
+    <div class="kgroups" id="kgroups"></div>
+  </div>
+</section>
+
+<section class="band safe" id="safety">
+  <div class="wrap">
+    <h2>ข้อควรระวังก่อนรัน</h2>
+    <div class="rules">
+      <div><b>สร้างจุดคืนค่าก่อนเสมอ</b><p>คำสั่ง “สร้างจุดคืนค่า” อยู่ในหมวดเตรียมก่อนเริ่ม ถ้ามีอะไรผิดพลาดสามารถย้อนเครื่องกลับได้</p></div>
+      <div><b>อ่านก่อนวาง</b><p>ทุกคำสั่งในหน้านี้แสดงเต็ม ไม่มีการซ่อนหรือย่อลิงก์ อย่ารันสคริปต์จากที่อื่นที่อ่านไม่ออก</p></div>
+      <div><b>บางคำสั่งต้องรีสตาร์ท</b><p>คำสั่งที่มีป้าย “รีสตาร์ท” จะมีผลหลังเปิดเครื่องใหม่ ปิดงานที่ค้างไว้ก่อน</p></div>
+      <div><b>sfc และ DISM ใช้เวลานาน</b><p>อาจกินเวลา 10–30 นาที ห้ามปิดหน้าต่างกลางทาง DISM ต้องต่ออินเทอร์เน็ต</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">ใช้กับ Windows 10 และ 11 · Windows 10 สิ้นสุดการซัพพอร์ตตั้งแต่ 14 ต.ค. 2025 แนะนำให้อัปเกรดเป็น Windows 11 ถ้าเครื่องรองรับ · <a href="https://github.com/MathusKhetanan/windows-hub/issues/new" target="_blank" rel="noopener">เสนอคำสั่งเพิ่มหรือแจ้งคำสั่งที่ใช้ไม่ได้</a> · <a href="https://github.com/MathusKhetanan/windows-hub" target="_blank" rel="noopener">ดูโค้ดบน GitHub</a></div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const CATS={all:'ทั้งหมด',prep:'เตรียมก่อนเริ่ม',clean:'ล้างไฟล์ขยะ',fix:'ซ่อมระบบ',sec:'ความปลอดภัย',net:'อินเทอร์เน็ต',speed:'เพิ่มความเร็ว',tweak:'ปรับแต่ง Windows',apps:'อัปเดตโปรแกรม',info:'ข้อมูลเครื่อง'};
+const C=[
+{id:'restore',cat:'prep',t:'สร้างจุดคืนค่า (Restore Point)',d:'เปิด System Protection ของไดรฟ์ C แล้วสร้างจุดคืนค่า Windows จำกัดไว้วันละ 1 จุด',a:1,c:'Enable-ComputerRestore -Drive "C:\\"\nCheckpoint-Computer -Description "BeforeCleanup" -RestorePointType MODIFY_SETTINGS'},
+{id:'rplist',cat:'prep',t:'ดูจุดคืนค่าที่มีอยู่',d:'แสดงรายการจุดคืนค่าทั้งหมดพร้อมวันที่สร้าง',a:1,solo:1,c:'Get-ComputerRestorePoint'},
+{id:'rstrui',cat:'prep',t:'ย้อนเครื่องกลับไปจุดคืนค่า',d:'เปิดหน้าต่าง System Restore ให้เลือกจุดที่ต้องการ',solo:1,m:1,c:'rstrui.exe'},
+{id:'drvbak',cat:'prep',t:'สำรองไดรเวอร์ทั้งหมด',d:'คัดลอกไดรเวอร์ที่ติดตั้งอยู่ไปไว้ที่ C:\\DriverBackup ลง Windows ใหม่แล้วติดตั้งคืนได้จาก Device Manager ควรย้ายโฟลเดอร์นี้ไปไว้ในแฟลชไดรฟ์ก่อนลงใหม่',a:1,solo:1,c:'Export-WindowsDriver -Online -Destination "C:\\DriverBackup"'},
+{id:'bitlocker',cat:'prep',t:'ดูรหัสกู้คืน BitLocker',d:'ถ้าไดรฟ์ถูกเข้ารหัส ต้องจดรหัส 48 หลัก (Numerical Password) ไว้ก่อนลง Windows ใหม่หรือรีเซ็ต BIOS ไม่งั้นเปิดไฟล์ไม่ได้ ดูออนไลน์ได้ที่ account.microsoft.com/devices/recoverykey',a:1,solo:1,c:'manage-bde -status C:\nmanage-bde -protectors -get C:'},
+{id:'drvrestore',cat:'prep',t:'ติดตั้งไดรเวอร์คืนจากที่สำรอง',d:'ใช้หลังลง Windows ใหม่ แก้ C:\\DriverBackup ให้ตรงกับที่เก็บไว้ เช่น D:\\DriverBackup บนแฟลชไดรฟ์',a:1,solo:1,m:1,c:'pnputil /add-driver "C:\\DriverBackup\\*.inf" /subdirs /install'},
+{id:'appbak',cat:'prep',t:'สำรองรายชื่อโปรแกรม',d:'บันทึกรายการโปรแกรมที่ติดตั้งไว้เป็นไฟล์ apps.json บน Desktop ใช้คู่กับ “ติดตั้งโปรแกรมคืนจากไฟล์สำรอง”',solo:1,c:'winget export -o "$env:USERPROFILE\\Desktop\\apps.json" --accept-source-agreements'},
+
+{id:'tmpu',cat:'clean',t:'ลบไฟล์ Temp ของผู้ใช้',d:'ลบไฟล์ชั่วคราวในโฟลเดอร์ %TEMP% ไฟล์ที่โปรแกรมเปิดใช้อยู่จะถูกข้ามไปเอง',c:'Remove-Item "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue'},
+{id:'tmpw',cat:'clean',t:'ลบไฟล์ Temp ของ Windows',d:'ลบไฟล์ชั่วคราวใน C:\\Windows\\Temp',a:1,c:'Remove-Item "C:\\Windows\\Temp\\*" -Recurse -Force -ErrorAction SilentlyContinue'},
+{id:'bin',cat:'clean',t:'เทถังขยะ',d:'ลบไฟล์ใน Recycle Bin ของทุกไดรฟ์ ไฟล์จะกู้คืนไม่ได้อีก',c:'Clear-RecycleBin -Force -ErrorAction SilentlyContinue'},
+{id:'thumb',cat:'clean',t:'ล้างแคชรูปตัวอย่าง (Thumbnail)',d:'แก้รูปตัวอย่างไฟล์แสดงผิดหรือไม่ขึ้น Windows จะสร้างใหม่เอง ไฟล์ที่ใช้งานอยู่จะถูกข้าม',c:'Remove-Item "$env:LOCALAPPDATA\\Microsoft\\Windows\\Explorer\\thumbcache_*.db" -Force -ErrorAction SilentlyContinue'},
+{id:'wu',cat:'clean',t:'ล้างแคช Windows Update',d:'ลบไฟล์อัปเดตที่ดาวน์โหลดค้างไว้ ช่วยคืนพื้นที่และแก้อัปเดตค้าง',a:1,c:'Stop-Service wuauserv, bits -Force\nRemove-Item "C:\\Windows\\SoftwareDistribution\\Download\\*" -Recurse -Force -ErrorAction SilentlyContinue\nStart-Service wuauserv, bits'},
+{id:'do',cat:'clean',t:'ล้างแคช Delivery Optimization',d:'ไฟล์อัปเดตที่ Windows เก็บไว้แชร์กับเครื่องอื่น บางเครื่องกินหลาย GB',a:1,c:'Delete-DeliveryOptimizationCache -Force'},
+{id:'comp',cat:'clean',t:'ลดขนาดโฟลเดอร์ WinSxS',d:'ลบส่วนประกอบเก่าที่ถูกอัปเดตแทนแล้ว ใช้เวลาหลายนาที',a:1,c:'Dism.exe /Online /Cleanup-Image /StartComponentCleanup'},
+{id:'cleanmgr',cat:'clean',t:'เปิด Disk Cleanup',d:'เปิดหน้าต่างล้างดิสก์ของไดรฟ์ C ให้ติ๊กเลือกเอง กด “Clean up system files” เพื่อเห็นรายการเพิ่ม',c:'cleanmgr /d C:'},
+{id:'storage',cat:'clean',t:'เปิด Storage Sense',d:'ตั้งให้ Windows ลบไฟล์ขยะเองอัตโนมัติตามรอบ',c:'Start-Process "ms-settings:storagesense"'},
+{id:'big',cat:'clean',t:'หาไฟล์ใหญ่ที่สุด 20 ไฟล์',d:'สแกนโฟลเดอร์ผู้ใช้ทั้งหมด แสดงไฟล์ใหญ่สุดพร้อมขนาด MB ไม่ลบอะไร',solo:1,c:'Get-ChildItem C:\\Users -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 FullName, @{n="MB";e={[math]::Round($_.Length/1MB)}}'},
+
+{id:'dismscan',cat:'fix',t:'สแกนความเสียหายของ Windows (ไม่ซ่อม)',d:'ตรวจอย่างเดียวว่าอิมเมจ Windows เสียไหม ถ้าเจอให้รันคำสั่ง DISM ซ่อมด้านล่าง',a:1,solo:1,c:'DISM /Online /Cleanup-Image /ScanHealth'},
+{id:'dism',cat:'fix',t:'ซ่อมอิมเมจ Windows (DISM)',d:'ดึงไฟล์ระบบที่เสียมาแทนจาก Windows Update ควรรันก่อน sfc ต้องต่อเน็ต',a:1,c:'DISM /Online /Cleanup-Image /RestoreHealth'},
+{id:'sfc',cat:'fix',t:'ตรวจและซ่อมไฟล์ระบบ (sfc)',d:'สแกนไฟล์ระบบทั้งหมดแล้วแทนที่ไฟล์ที่เสีย',a:1,c:'sfc /scannow'},
+{id:'icon',cat:'fix',t:'รีเฟรชไอคอนที่แสดงผิด',d:'สร้างแคชไอคอนใหม่ แก้ไอคอนเป็นสีขาวหรือผิดรูป',c:'ie4uinit.exe -show'},
+{id:'spool',cat:'fix',t:'ล้างคิวปริ้นเตอร์ค้าง',d:'ลบงานพิมพ์ที่ค้างในคิวแล้วเปิดระบบพิมพ์ใหม่ แก้สั่งพิมพ์แล้วไม่ออกหรือคิวลบไม่ได้',a:1,c:'Stop-Service spooler -Force\nRemove-Item "C:\\Windows\\System32\\spool\\PRINTERS\\*" -Force -ErrorAction SilentlyContinue\nStart-Service spooler'},
+{id:'printset',cat:'fix',t:'เปิดหน้าตั้งค่าปริ้นเตอร์',d:'ลบเครื่องพิมพ์แล้วเพิ่มใหม่ หรือรัน Troubleshoot จากหน้านี้',solo:1,c:'Start-Process "ms-settings:printers"'},
+{id:'audio',cat:'fix',t:'รีสตาร์ทระบบเสียง',d:'แก้เสียงไม่ออกหรือไอคอนลำโพงขึ้นกากบาท',a:1,c:'Restart-Service AudioEndpointBuilder, Audiosrv -Force'},
+{id:'soundset',cat:'fix',t:'เปิดหน้าตั้งค่าเสียง',d:'เช็กว่าเลือกลำโพงหรือหูฟังถูกตัวและไม่ได้ปิดเสียงไว้',solo:1,c:'Start-Process "ms-settings:sound"'},
+{id:'store',cat:'fix',t:'รีเซ็ตแคช Microsoft Store',d:'แก้ Store เปิดไม่ขึ้นหรือดาวน์โหลดค้าง',c:'wsreset.exe'},
+{id:'w32',cat:'fix',t:'ซิงก์เวลาเครื่องใหม่',d:'แก้นาฬิกาเพี้ยนจนเข้าเว็บไม่ได้หรือขึ้นว่าใบรับรองไม่ถูกต้อง',a:1,c:'Start-Service w32time -ErrorAction SilentlyContinue\nw32tm /resync'},
+{id:'appx',cat:'fix',t:'ลงทะเบียนแอปในตัว Windows ใหม่',d:'แก้ปุ่ม Start, Settings หรือแอปจาก Store เปิดไม่ขึ้น ใช้เวลาหลายนาที',a:1,solo:1,m:1,c:'Get-AppxPackage -AllUsers | ForEach-Object { Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\\AppXManifest.xml" -ErrorAction SilentlyContinue }'},
+{id:'chk',cat:'fix',t:'ตรวจดิสก์ (chkdsk)',d:'ตรวจและซ่อมเซกเตอร์เสียของไดรฟ์ C จะถามให้พิมพ์ Y แล้วทำตอนเปิดเครื่องครั้งถัดไป',a:1,r:1,solo:1,m:1,w:'ใช้เวลานานมากบน HDD ห้ามปิดเครื่องระหว่างตรวจ',c:'chkdsk C: /f /r'},
+{id:'mem',cat:'fix',t:'ทดสอบแรม',d:'เปิด Windows Memory Diagnostic เลือกรีสตาร์ทเพื่อทดสอบ ใช้เมื่อเครื่องจอฟ้าบ่อย',r:1,solo:1,m:1,c:'mdsched.exe'},
+{id:'recov',cat:'fix',t:'รีสตาร์ทเข้าโหมดซ่อม (Advanced Startup)',d:'เข้าเมนู Troubleshoot เพื่อใช้ Safe Mode, System Restore หรือ Reset this PC',r:1,solo:1,m:1,w:'เครื่องจะรีสตาร์ททันที บันทึกงานก่อน',c:'shutdown /r /o /t 0'},
+
+{id:'scan',cat:'sec',t:'อัปเดตและสแกนไวรัสแบบด่วน',d:'อัปเดตฐานข้อมูลไวรัสของ Defender แล้วสแกนจุดสำคัญ ใช้เวลาไม่กี่นาที',a:1,c:'Update-MpSignature\nStart-MpScan -ScanType QuickScan'},
+{id:'full',cat:'sec',t:'สแกนไวรัสแบบเต็มเครื่อง',d:'สแกนทุกไฟล์ด้วย Defender ใช้เวลาเป็นชั่วโมง',a:1,solo:1,c:'Start-MpScan -ScanType FullScan'},
+{id:'mpstat',cat:'sec',t:'เช็กว่า Defender ทำงานอยู่ไหม',d:'ดูว่าแอนตี้ไวรัสและการป้องกันแบบเรียลไทม์เปิดอยู่ และอัปเดตล่าสุดเมื่อไร',solo:1,c:'Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated'},
+{id:'fw',cat:'sec',t:'เช็กสถานะไฟร์วอลล์',d:'ทั้ง 3 โปรไฟล์ควรขึ้น Enabled เป็น True',solo:1,c:'Get-NetFirewallProfile | Select-Object Name, Enabled'},
+{id:'mrt',cat:'sec',t:'เครื่องมือลบมัลแวร์ของ Microsoft (MRT)',d:'โปรแกรมที่มีในตัว Windows เลือก Full scan เพื่อสแกนละเอียด',solo:1,c:'mrt.exe'},
+
+{id:'dns',cat:'net',t:'ล้างแคช DNS',d:'แก้เว็บบางเว็บเข้าไม่ได้หรือเข้าเว็บเก่า',c:'ipconfig /flushdns'},
+{id:'renew',cat:'net',t:'ขอ IP ใหม่',d:'ปล่อยและขอ IP ใหม่จากเราเตอร์ เน็ตจะหลุดสักครู่',c:'ipconfig /release\nipconfig /renew'},
+{id:'winsock',cat:'net',t:'รีเซ็ตการตั้งค่าเครือข่าย',d:'รีเซ็ต Winsock และ TCP/IP แก้เน็ตต่อได้แต่ใช้ไม่ได้',a:1,r:1,c:'netsh winsock reset\nnetsh int ip reset'},
+{id:'ipall',cat:'net',t:'ดู IP และรายละเอียดการ์ดเครือข่าย',d:'IP, Gateway, DNS และ MAC Address ของทุกการ์ด',solo:1,c:'ipconfig /all'},
+{id:'ping',cat:'net',t:'ทดสอบเน็ตหลุดหรือแลค',d:'ส่ง ping 20 ครั้ง ถ้า Lost มากกว่า 0% แปลว่าเน็ตหลุด ค่า time สูงแปลว่าแลค',solo:1,c:'ping 8.8.8.8 -n 20'},
+{id:'tnc',cat:'net',t:'ทดสอบว่าเข้าเว็บได้ไหม',d:'ดูบรรทัด TcpTestSucceeded ถ้าเป็น True แปลว่าเชื่อมต่อได้',solo:1,c:'Test-NetConnection google.com -Port 443'},
+{id:'setdns',cat:'net',t:'เปลี่ยน DNS เป็น Cloudflare + Google',d:'รันบรรทัดแรกเพื่อดูชื่อการ์ดในคอลัมน์ Name แล้วแก้ "Wi-Fi" ให้ตรง บรรทัดสุดท้ายใช้คืนค่าเดิม',a:1,solo:1,m:1,c:'Get-NetAdapter\nSet-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ServerAddresses 1.1.1.1,8.8.8.8\n# คืนค่าเดิม: Set-DnsClientServerAddress -InterfaceAlias "Wi-Fi" -ResetServerAddresses'},
+{id:'wifi',cat:'net',t:'ดูรหัส Wi-Fi ที่เคยเชื่อมต่อ',d:'รันบรรทัดแรกเพื่อดูรายชื่อ แล้วเปลี่ยน ชื่อWiFi เป็นชื่อเครือข่าย ดูบรรทัด Key Content',solo:1,m:1,c:'netsh wlan show profiles\nnetsh wlan show profile name="ชื่อWiFi" key=clear'},
+{id:'wlanrep',cat:'net',t:'รายงานปัญหา Wi-Fi ย้อนหลัง',d:'สร้างรายงาน HTML การเชื่อมต่อ Wi-Fi ย้อนหลัง 3 วัน คำสั่งจะบอกตำแหน่งไฟล์ให้',a:1,solo:1,c:'netsh wlan show wlanreport'},
+
+{id:'startup',cat:'speed',t:'จัดการโปรแกรมที่เปิดพร้อมเครื่อง',d:'เปิดหน้าตั้งค่า Startup apps ปิดตัวที่ไม่จำเป็นให้เครื่องบูตเร็วขึ้น',c:'Start-Process "ms-settings:startupapps"'},
+{id:'trim',cat:'speed',t:'TRIM SSD หรือ Defrag HDD',d:'Windows เลือกวิธีให้เองตามชนิดดิสก์ SSD จะ TRIM ส่วน HDD จะจัดเรียงไฟล์',a:1,c:'Optimize-Volume -DriveLetter C -Verbose'},
+{id:'ult',cat:'speed',t:'เพิ่มโหมดพลังงาน Ultimate Performance',d:'เพิ่มแผนพลังงานประสิทธิภาพสูงสุด แล้วเลือกใน Control Panel > Power Options เหมาะกับคอมตั้งโต๊ะ',a:1,c:'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61'},
+{id:'hib',cat:'speed',t:'ปิด Hibernate คืนพื้นที่',d:'ลบไฟล์ hiberfil.sys ที่ใหญ่เท่าแรม แต่จะปิด Fast Startup ไปด้วย เปิดคืนด้วย powercfg /h on',a:1,c:'powercfg /h off'},
+{id:'exp',cat:'speed',t:'รีสตาร์ท Explorer',d:'แก้ Taskbar ค้าง ไอคอนหาย Explorer จะเปิดกลับมาเอง',c:'Stop-Process -Name explorer -Force'},
+{id:'vfx',cat:'speed',t:'ปิดเอฟเฟกต์ภาพให้เครื่องลื่นขึ้น',d:'เปิดหน้าต่าง Performance Options แล้วเลือก Adjust for best performance',solo:1,c:'SystemPropertiesPerformance.exe'},
+{id:'uninst',cat:'speed',t:'เปิดหน้าถอนโปรแกรม',d:'ถอนโปรแกรมที่ไม่ได้ใช้ออก คืนพื้นที่และลดงานเบื้องหลัง',solo:1,c:'Start-Process "ms-settings:appsfeatures"'},
+
+{id:'debloat',cat:'tweak',t:'ถอดแอปที่ติดมากับเครื่อง',d:'ลบชื่อแอปที่อยากเก็บไว้ออกจากรายการก่อนรัน ถ้าอยากได้คืนดาวน์โหลดได้จาก Microsoft Store',solo:1,m:1,c:'$apps = "Microsoft.BingNews", "Microsoft.BingWeather", "Microsoft.GetHelp", "Microsoft.MicrosoftSolitaireCollection", "Microsoft.WindowsFeedbackHub", "Clipchamp.Clipchamp", "Microsoft.GamingApp", "Microsoft.MicrosoftOfficeHub"\nforeach ($a in $apps) { Get-AppxPackage -Name $a | Remove-AppxPackage -ErrorAction SilentlyContinue }'},
+{id:'ads',cat:'tweak',t:'ปิดโฆษณาและคำแนะนำใน Start และ Lock screen',d:'ปิดแอปแนะนำ ทิปส์ ข้อความบน Lock screen และโฆษณา OneDrive ใน File Explorer มีผลกับผู้ใช้ที่รันเท่านั้น',solo:1,c:'$p = "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager"\n"SubscribedContent-338388Enabled", "SubscribedContent-338389Enabled", "SubscribedContent-338387Enabled", "SubscribedContent-310093Enabled", "SystemPaneSuggestionsEnabled", "SoftLandingEnabled", "RotatingLockScreenOverlayEnabled" | ForEach-Object { Set-ItemProperty -Path $p -Name $_ -Value 0 -Type DWord }\nSet-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" -Name ShowSyncProviderNotifications -Value 0 -Type DWord'},
+{id:'ext',cat:'tweak',t:'แสดงนามสกุลไฟล์',d:'เห็น .exe .pdf .docx ท้ายชื่อไฟล์ ช่วยจับไฟล์ไวรัสที่ปลอมเป็นเอกสาร แนะนำให้เปิดทุกเครื่อง',solo:1,c:'Set-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" -Name HideFileExt -Value 0\nStop-Process -Name explorer -Force'},
+{id:'hidden',cat:'tweak',t:'แสดงไฟล์ที่ถูกซ่อน',d:'เห็นโฟลเดอร์อย่าง AppData ที่ปกติมองไม่เห็น',solo:1,c:'Set-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" -Name Hidden -Value 1\nStop-Process -Name explorer -Force'},
+{id:'classic',cat:'tweak',t:'คืนเมนูคลิกขวาแบบเดิม (Windows 11)',d:'ไม่ต้องกด Show more options ทุกครั้ง บรรทัดสุดท้ายใช้คืนเป็นเมนูแบบใหม่',solo:1,c:'reg add "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32" /f /ve\nStop-Process -Name explorer -Force\n# คืนค่าเดิม: reg delete "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}" /f'},
+{id:'godmode',cat:'tweak',t:'สร้างโฟลเดอร์ God Mode',d:'โฟลเดอร์บน Desktop ที่รวมการตั้งค่าทุกอย่างของ Control Panel ไว้ที่เดียวกว่า 200 รายการ',solo:1,c:'New-Item -ItemType Directory -Path "$env:USERPROFILE\\Desktop\\GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}"'},
+
+{id:'up',cat:'apps',t:'อัปเดตโปรแกรมทั้งหมดด้วย winget',d:'อัปเดตทุกโปรแกรมที่ winget รู้จักในคำสั่งเดียว',c:'winget upgrade --all --accept-source-agreements --accept-package-agreements'},
+{id:'list',cat:'apps',t:'ดูว่ามีโปรแกรมไหนรออัปเดต',d:'แสดงรายการโปรแกรมที่มีเวอร์ชันใหม่ ไม่ติดตั้งอะไร',solo:1,c:'winget upgrade'},
+{id:'wupd',cat:'apps',t:'เปิดหน้า Windows Update',d:'เปิดหน้าอัปเดตระบบโดยตรง',c:'Start-Process "ms-settings:windowsupdate"'},
+{id:'installed',cat:'apps',t:'ดูโปรแกรมที่ติดตั้งทั้งหมด',d:'แสดงชื่อ Id และเวอร์ชันของทุกโปรแกรม',solo:1,c:'winget list'},
+{id:'search',cat:'apps',t:'ค้นหาโปรแกรมใน winget',d:'แก้คำว่า ชื่อโปรแกรม แล้วจด Id ไว้ใช้ติดตั้งหรือถอน',solo:1,m:1,c:'winget search "ชื่อโปรแกรม"'},
+{id:'uninstw',cat:'apps',t:'ถอนโปรแกรมด้วย winget',d:'แก้ Id ให้ตรงกับที่เห็นใน winget list',solo:1,m:1,c:'winget uninstall --id Id.ของโปรแกรม -e'},
+{id:'import',cat:'apps',t:'ติดตั้งโปรแกรมคืนจากไฟล์สำรอง',d:'ใช้กับไฟล์ apps.json จากคำสั่ง “สำรองรายชื่อโปรแกรม” วางไฟล์ไว้บน Desktop',solo:1,m:1,c:'winget import -i "$env:USERPROFILE\\Desktop\\apps.json" --accept-source-agreements --accept-package-agreements'},
+
+{id:'winver',cat:'info',t:'ดูเวอร์ชัน Windows',d:'เปิดหน้าต่างบอกรุ่นและ Build',solo:1,c:'winver'},
+{id:'sys',cat:'info',t:'ดูสเปกเครื่องทั้งหมด',d:'รุ่น Windows วันที่ติดตั้ง CPU แรม และอัปเดตที่ลงไว้',solo:1,c:'systeminfo'},
+{id:'serial',cat:'info',t:'ดู Serial Number เครื่อง',d:'ใช้เช็กประกันกับแบรนด์โน้ตบุ๊ก',solo:1,c:'Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SerialNumber'},
+{id:'key',cat:'info',t:'ดูคีย์ Windows ที่ฝังใน BIOS',d:'สำหรับเครื่องที่มาพร้อม Windows แท้จากโรงงาน ถ้าไม่ขึ้นอะไรแปลว่าไม่มีคีย์ฝัง',solo:1,c:'(Get-CimInstance SoftwareLicensingService).OA3xOriginalProductKey'},
+{id:'act',cat:'info',t:'เช็กสถานะ Activate',d:'แสดงว่า Windows Activate ถาวรหรือมีวันหมดอายุ',solo:1,c:'slmgr /xpr'},
+{id:'space',cat:'info',t:'ดูพื้นที่ว่างทุกไดรฟ์',d:'คอลัมน์ Used และ Free บอกพื้นที่เป็น GB',solo:1,c:'Get-PSDrive -PSProvider FileSystem'},
+{id:'disk',cat:'info',t:'เช็กสุขภาพฮาร์ดดิสก์/SSD',d:'ดูประเภทดิสก์ ขนาด และสถานะ Healthy',solo:1,c:'Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus, @{n="SizeGB";e={[math]::Round($_.Size/1GB)}}'},
+{id:'ram',cat:'info',t:'ดูโปรแกรมที่กินแรมมากที่สุด',d:'15 อันดับแรก เรียงตามแรมที่ใช้เป็น MB',solo:1,c:'Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 Name, @{n="MB";e={[math]::Round($_.WorkingSet64/1MB)}}'},
+{id:'uptime',cat:'info',t:'ดูว่าเปิดเครื่องมานานเท่าไร',d:'แสดงเป็นวัน ชั่วโมง นาที นับจากรีสตาร์ทครั้งล่าสุด',solo:1,c:'(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime'},
+{id:'pnp',cat:'info',t:'หาอุปกรณ์ที่ไดรเวอร์มีปัญหา',d:'ถ้าไม่ขึ้นอะไรแปลว่าทุกอุปกรณ์ปกติ',solo:1,c:'Get-PnpDevice -Status ERROR -ErrorAction SilentlyContinue'},
+{id:'crash',cat:'info',t:'ดูประวัติเครื่องดับเองหรือจอฟ้า',d:'10 ครั้งล่าสุด Id 41 คือเครื่องดับกะทันหัน Id 1001 คือจอฟ้า',solo:1,c:'Get-WinEvent -FilterHashtable @{LogName="System"; Id=41,1001} -MaxEvents 10 -ErrorAction SilentlyContinue | Select-Object TimeCreated, Id, ProviderName'},
+{id:'bat',cat:'info',t:'รายงานสุขภาพแบตเตอรี่',d:'สร้างไฟล์ battery-report.html บน Desktop เทียบ Design Capacity กับ Full Charge Capacity',solo:1,c:'powercfg /batteryreport /output "$env:USERPROFILE\\Desktop\\battery-report.html"'}
+];
+const BASE=location.hostname.endsWith('github.io')?location.origin+location.pathname:'https://claude.ai/artifact/DBafo5ukFXzQkHsqbSdd9K';
+const SYM=[
+{id:'slow',n:'เครื่องช้า',d:'เริ่มจากปิดโปรแกรมที่เปิดพร้อมเครื่องและดูว่าอะไรกินแรม แล้วค่อยล้างไฟล์ขยะ ถ้ายังช้าให้สแกนไวรัส',ids:['restore','startup','ram','tmpu','tmpw','bin','cleanmgr','trim','scan','uninst','vfx']},
+{id:'net',n:'เน็ตใช้ไม่ได้',d:'ไล่จากง่ายไปยาก ลองเปิดเว็บหลังทำแต่ละข้อ รีเซ็ตเครือข่ายเป็นข้อสุดท้ายเพราะต้องรีสตาร์ท',ids:['dns','renew','ping','tnc','w32','winsock']},
+{id:'wifi',n:'Wi-Fi หลุดบ่อย',d:'ดูรายงานก่อนว่าหลุดตอนไหน แล้วเช็กว่าไดรเวอร์การ์ด Wi-Fi มีปัญหาไหม',ids:['wlanrep','ping','pnp','renew','winsock']},
+{id:'bsod',n:'จอฟ้า / ดับเอง',d:'ดูประวัติก่อนว่าเกิดบ่อยแค่ไหน แล้วตรวจไดรเวอร์ ไฟล์ระบบ ดิสก์ และแรม ตามลำดับ',ids:['crash','pnp','dism','sfc','disk','chk','mem']},
+{id:'sound',n:'เสียงไม่ออก',d:'เช็กว่าเลือกอุปกรณ์เสียงถูกตัวก่อน แล้วรีสตาร์ทระบบเสียง',ids:['soundset','audio','pnp','dism','sfc']},
+{id:'print',n:'ปริ้นเตอร์ค้าง',d:'ล้างคิวงานพิมพ์ที่ค้างก่อน ถ้ายังไม่ได้ให้ลบเครื่องพิมพ์แล้วเพิ่มใหม่',ids:['spool','printset']},
+{id:'update',n:'Windows Update ค้าง',d:'ซิงก์เวลาและล้างไฟล์อัปเดตที่เสีย แล้วซ่อมระบบก่อนกดอัปเดตใหม่',ids:['restore','w32','wu','do','dism','sfc','wupd']},
+{id:'full',n:'ไดรฟ์ C เต็ม',d:'ดูพื้นที่ก่อน ล้างสิ่งที่ลบได้แน่นอน แล้วหาไฟล์ใหญ่ที่ลืมไว้',ids:['space','tmpu','tmpw','bin','wu','do','comp','hib','big','cleanmgr','storage']},
+{id:'start',n:'Start หรือ Settings เปิดไม่ขึ้น',d:'รีสตาร์ท Explorer ก่อน ถ้าไม่หายให้ซ่อมไฟล์ระบบแล้วลงทะเบียนแอปใหม่',ids:['exp','dism','sfc','appx']},
+{id:'virus',n:'สงสัยติดไวรัส',d:'เช็กว่า Defender เปิดอยู่ สแกน แล้วดูโปรแกรมแปลก ๆ ที่เปิดพร้อมเครื่อง',ids:['mpstat','scan','full','mrt','startup','fw','ext']}
+];
+const PRESETS={
+basic:['restore','tmpu','tmpw','bin','dns'],
+deep:['restore','tmpu','tmpw','bin','wu','do','comp','dism','sfc','scan'],
+fix:['restore','dism','sfc'],
+net:['dns','renew','winsock']
+};
+PRESETS.all=C.filter(x=>!x.solo&&x.id!=='list').map(x=>x.id);
+const G=[
+{g:'Windows',items:[
+{n:'Windows 11',d:'ISO, Media Creation Tool และ Installation Assistant',u:'https://www.microsoft.com/software-download/windows11'},
+{n:'Windows 11 สำหรับ ARM',d:'ISO สำหรับเครื่อง Snapdragon / ARM64',u:'https://www.microsoft.com/software-download/windows11arm64'},
+{n:'Windows 10',d:'ISO และ Media Creation Tool (หมดซัพพอร์ตแล้ว)',u:'https://www.microsoft.com/software-download/windows10'},
+{n:'App Installer (winget)',d:'ติดตั้ง winget ถ้าเครื่องยังไม่มี',u:'https://apps.microsoft.com/detail/9nblggh4nns1'}]},
+{g:'ทำแฟลชไดรฟ์บูต',items:[
+{n:'Rufus',d:'เขียน ISO ลง USB ข้ามการเช็ก TPM ได้',u:'https://rufus.ie'},
+{n:'Ventoy',d:'ใส่ ISO หลายตัวใน USB เดียว แค่ลากไฟล์ลง',u:'https://www.ventoy.net'}]},
+{g:'ไดรเวอร์',items:[
+{n:'Intel Driver & Support Assistant',d:'สแกนหาไดรเวอร์ Intel อัตโนมัติ',u:'https://www.intel.com/content/www/us/en/support/detect.html'},
+{n:'AMD Drivers',d:'การ์ดจอและชิปเซ็ต AMD',u:'https://www.amd.com/en/support/download/drivers.html'},
+{n:'NVIDIA Drivers',d:'ไดรเวอร์การ์ดจอ GeForce',u:'https://www.nvidia.com/en-us/drivers/'},
+{n:'Visual C++ Redistributable',d:'แก้เกมหรือโปรแกรมฟ้องไฟล์ .dll หาย',u:'https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist'}]},
+{g:'เครื่องมือดูแลเครื่อง',items:[
+{n:'Microsoft PC Manager',d:'ล้างเครื่องและเร่งความเร็วจาก Microsoft',u:'https://pcmanager.microsoft.com'},
+{n:'PowerToys',d:'ชุดเครื่องมือเสริม Windows จาก Microsoft',u:'https://github.com/microsoft/PowerToys/releases'},
+{n:'Sysinternals Suite',d:'Autoruns, Process Explorer และอื่น ๆ',u:'https://learn.microsoft.com/sysinternals/downloads/sysinternals-suite'},
+{n:'CrystalDiskInfo',d:'ดูสุขภาพ SSD/HDD แบบละเอียด',u:'https://crystalmark.info/en/software/crystaldiskinfo/'},
+{n:'HWiNFO',d:'ดูสเปกและอุณหภูมิทุกชิ้นส่วน',u:'https://www.hwinfo.com/download/'},
+{n:'Microsoft Safety Scanner',d:'สแกนมัลแวร์แบบพกพา ไม่ต้องติดตั้ง',u:'https://learn.microsoft.com/defender-endpoint/safety-scanner-download'}]}
+];
+const KEYS=[['Acer','F12','F2'],['ASUS (โน้ตบุ๊ก)','Esc','F2'],['ASUS (คอมตั้งโต๊ะ)','F8','Del หรือ F2'],['Dell','F12','F2'],['HP','F9 (หรือ Esc แล้ว F9)','F10'],['Lenovo','F12 หรือ Fn + F12','F2 หรือ Fn + F2'],['MSI','F11','Del'],['Gigabyte','F12','Del'],['ASRock','F11','F2 หรือ Del'],['Microsoft Surface','กดปุ่มลดเสียงค้างแล้วกดเปิดเครื่อง','กดปุ่มเพิ่มเสียงค้างแล้วกดเปิดเครื่อง']];
+const TOP=[[['Win','V'],'ประวัติคลิปบอร์ด','วางของที่คัดลอกไว้ก่อนหน้าได้หลายรายการ'],[['Win','Shift','S'],'จับภาพบางส่วนของจอ','ลากคลุมแล้ววางในแชทได้เลย'],[['Ctrl','Shift','Esc'],'เปิด Task Manager','ปิดโปรแกรมที่ค้าง'],[['Win','L'],'ล็อกเครื่อง','ก่อนลุกจากโต๊ะทุกครั้ง'],[['Win','.'],'อีโมจิและสัญลักษณ์','ใส่ได้ทุกช่องพิมพ์'],[['Win','Ctrl','Shift','B'],'รีสตาร์ทไดรเวอร์จอ','แก้จอดำหรือภาพค้าง']];
+const SK=[
+{g:'ใช้ทุกวัน',k:[
+[['Win','V'],'ประวัติคลิปบอร์ด ครั้งแรกให้กด Turn on'],[['Win','Space'],'สลับภาษาไทย/อังกฤษ (หรือกดปุ่ม ~ ตามที่ตั้งไว้)'],[['Win','.'],'อีโมจิ สัญลักษณ์ และ GIF'],[['Win','L'],'ล็อกเครื่อง'],[['Win','D'],'ซ่อนทุกหน้าต่าง ดู Desktop (กดอีกครั้งเพื่อกลับ)'],[['Win','E'],'เปิด File Explorer'],[['Win','I'],'เปิด Settings'],[['Win','S'],'ค้นหาโปรแกรมและไฟล์'],[['Win','R'],'เปิดหน้าต่าง Run'],[['Win','X'],'เมนูด่วน: Terminal (Admin), Device Manager, Disk Management'],[['Alt','Tab'],'สลับหน้าต่าง']]},
+{g:'จัดหน้าต่างและหน้าจอ',k:[
+[['Win','←'],'ชิดซ้ายครึ่งจอ (→ ชิดขวา)'],[['Win','↑'],'ขยายเต็มจอ (↓ ย่อลง)'],[['Win','Z'],'เลือกรูปแบบแบ่งจอ (Snap layouts)',1],[['Win','Shift','←'],'ย้ายหน้าต่างไปจออีกจอ'],[['Win','M'],'ย่อทุกหน้าต่าง'],[['Win','Tab'],'ดูทุกหน้าต่างและ Desktop เสมือน'],[['Win','Ctrl','D'],'สร้าง Desktop เสมือนใหม่'],[['Win','Ctrl','←'],'สลับ Desktop เสมือน (→ ไปอันถัดไป)'],[['Win','Ctrl','F4'],'ปิด Desktop เสมือนที่ใช้อยู่'],[['Win','P'],'ต่อจอที่สองหรือโปรเจกเตอร์'],[['Win','1'],'เปิดโปรแกรมลำดับที่ 1 บน Taskbar (เลข 1–9)']]},
+{g:'จับภาพและอัดหน้าจอ',k:[
+[['Win','Shift','S'],'จับภาพบางส่วน แล้ววาง (Ctrl + V) ได้ทันที'],[['PrtScn'],'Windows 11 เปิด Snipping Tool ส่วน Windows 10 คัดลอกทั้งจอ'],[['Win','PrtScn'],'บันทึกภาพทั้งจอลงโฟลเดอร์ Pictures\\Screenshots'],[['Alt','PrtScn'],'คัดลอกภาพเฉพาะหน้าต่างที่ใช้อยู่'],[['Win','G'],'เปิด Xbox Game Bar'],[['Win','Alt','R'],'เริ่ม/หยุดอัดหน้าจอด้วย Game Bar (อัดเฉพาะหน้าต่างแอป)']]},
+{g:'File Explorer',k:[
+[['F2'],'เปลี่ยนชื่อไฟล์'],[['Ctrl','Shift','N'],'สร้างโฟลเดอร์ใหม่'],[['Alt','Enter'],'ดู Properties ของไฟล์'],[['Shift','Delete'],'ลบถาวรไม่ผ่านถังขยะ ระวัง กู้คืนไม่ได้'],[['Alt','↑'],'ขึ้นไปโฟลเดอร์ก่อนหน้า'],[['Alt','D'],'ไปที่แถบที่อยู่ พิมพ์ cmd แล้ว Enter เพื่อเปิดหน้าต่างคำสั่งที่โฟลเดอร์นี้'],[['Ctrl','Shift','C'],'คัดลอกที่อยู่ไฟล์ (Copy as path)',1]]},
+{g:'ระบบและแก้ปัญหา',k:[
+[['Ctrl','Shift','Esc'],'เปิด Task Manager ตรง ๆ'],[['Ctrl','Alt','Delete'],'เมนูความปลอดภัย ใช้ตอนเครื่องค้างจนคลิกไม่ได้'],[['Win','Ctrl','Shift','B'],'รีสตาร์ทไดรเวอร์การ์ดจอ แก้จอดำหรือค้าง (จะได้ยินเสียงบี๊ปและจอกะพริบ)'],[['Alt','F4'],'ปิดหน้าต่าง ถ้ากดที่ Desktop จะขึ้นเมนูปิดเครื่อง'],[['Win','A'],'Quick Settings: Wi-Fi, Bluetooth, เสียง',1],[['Win','N'],'การแจ้งเตือนและปฏิทิน',1],[['Win','K'],'ส่งภาพขึ้นจอไร้สาย (Cast)'],[['Win','Pause'],'ดูสเปกเครื่องและชื่อเครื่อง']]},
+{g:'เบราว์เซอร์ (Chrome, Edge)',k:[
+[['Ctrl','Shift','T'],'เปิดแท็บที่เพิ่งปิดกลับมา'],[['Ctrl','Shift','N'],'หน้าต่างไม่ระบุตัวตน (Incognito / InPrivate)'],[['Ctrl','Shift','Delete'],'ล้างประวัติ คุกกี้ และแคช'],[['Ctrl','F5'],'รีเฟรชแบบไม่ใช้แคช แก้เว็บแสดงผลเพี้ยน'],[['Ctrl','L'],'ไปที่ช่อง URL'],[['Ctrl','F'],'ค้นหาคำในหน้า'],[['Ctrl','0'],'คืนขนาดตัวอักษรปกติ (Ctrl + เครื่องหมายบวก/ลบ เพื่อซูม)']]}
+];
+const APPS=[
+['Google Chrome','Google.Chrome','เบราว์เซอร์'],['Firefox','Mozilla.Firefox','เบราว์เซอร์'],['Brave','Brave.Brave','เบราว์เซอร์'],
+['LINE','LINE.LINE','แชท'],['Discord','Discord.Discord','แชท'],['Telegram','Telegram.TelegramDesktop','แชท'],['Zoom','Zoom.Zoom','ประชุม'],['Microsoft Teams','Microsoft.Teams','ประชุม'],
+['7-Zip','7zip.7zip','แตกไฟล์'],['VLC','VideoLAN.VLC','ดูหนังฟังเพลง'],['Spotify','Spotify.Spotify','ฟังเพลง'],['Adobe Acrobat Reader','Adobe.Acrobat.Reader.64-bit','เปิด PDF'],
+['Notepad++','Notepad++.Notepad++','แก้ไขข้อความ'],['VS Code','Microsoft.VisualStudioCode','เขียนโค้ด'],['Git','Git.Git','เขียนโค้ด'],['PowerToys','Microsoft.PowerToys','เครื่องมือ'],
+['Everything','voidtools.Everything','ค้นหาไฟล์'],['ShareX','ShareX.ShareX','จับภาพหน้าจอ'],['OBS Studio','OBSProject.OBSStudio','อัดหน้าจอ'],['Steam','Valve.Steam','เกม']
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store={get(k){try{return JSON.parse(localStorage.getItem('winhub.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('winhub.'+k,JSON.stringify(v))}catch(e){}}};
+
+let S={sym:'slow',sel:PRESETS.basic.slice(),apps:['Google.Chrome','LINE.LINE','7zip.7zip','VideoLAN.VLC'],cat:'all',q:''};
+
+function save(){store.set('sel',S.sel);store.set('apps',S.apps)}
+
+function renderScript(){
+  const picked=C.filter(x=>S.sel.includes(x.id));
+  const admin=picked.some(x=>x.a), reboot=picked.some(x=>x.r);
+  let h='';
+  if(!picked.length)h='<span class="cm"># ยังไม่ได้เลือกคำสั่ง\n# เลือกชุดด้านซ้าย หรือกด “ใส่สคริปต์” ในคลังคำสั่ง</span>';
+  else{
+    if(admin)h+='<span class="ad"># ต้องเปิด PowerShell แบบ Run as administrator</span>\n';
+    h+=picked.map(x=>`<span class="cm"># ${esc(x.t)}</span>\n${esc(x.c)}`).join('\n\n');
+    if(reboot)h+='\n\n<span class="ad"># เสร็จแล้วรีสตาร์ทเครื่อง</span>';
+  }
+  $('#script').innerHTML=h;
+  $('#scount').textContent=picked.length?`${picked.length} คำสั่ง${admin?' · ต้องใช้ Admin':''}`:'';
+  document.querySelectorAll('#presets button').forEach(b=>{const p=PRESETS[b.dataset.p];b.setAttribute('aria-pressed',String(p.length===S.sel.length&&p.every(i=>S.sel.includes(i))))});
+  document.querySelectorAll('.add').forEach(b=>{const on=S.sel.includes(b.dataset.id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'อยู่ในสคริปต์ ✓':'ใส่สคริปต์'});
+}
+function scriptText(){
+  const picked=C.filter(x=>S.sel.includes(x.id));
+  let t=picked.map(x=>`# ${x.t}\n${x.c}`).join('\n\n');
+  if(picked.some(x=>x.r))t+='\n\n# เสร็จแล้วรีสตาร์ทเครื่อง';
+  return t;
+}
+function renderCats(){
+  $('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${S.cat===k}">${v}</button>`).join('');
+}
+function vis(k){const q=S.q.trim().toLowerCase();return C.filter(x=>x.cat===k&&(!q||(x.t+x.d+x.c+CATS[x.cat]).toLowerCase().includes(q)))}
+function card(x){return `<article class="cmd" id="cmd-${x.id}">
+<header><h3>${esc(x.t)}</h3><div class="tags">${x.a?'<span class="tag a">Admin</span>':''}${x.r?'<span class="tag">รีสตาร์ท</span>':''}${x.m?'<span class="tag">รันแยก</span>':''}</div></header>
+<p>${esc(x.d)}</p>${x.w?`<p class="w">${esc(x.w)}</p>`:''}
+<pre><code>${esc(x.c)}</code></pre>
+<div class="act"><button type="button" class="cp" data-id="${x.id}">คัดลอก</button>${x.solo?'':`<button type="button" class="add" data-id="${x.id}" aria-pressed="false">ใส่สคริปต์</button>`}<button type="button" class="lk" data-id="${x.id}" aria-label="คัดลอกลิงก์คำสั่งนี้">ลิงก์</button></div>
+</article>`}
+function renderList(){
+  const keys=Object.keys(CATS).filter(k=>k!=='all'&&(S.cat==='all'||S.cat===k));
+  const h=keys.map(k=>{const rows=vis(k);if(!rows.length)return '';
+    return `<section class="grp"><div class="gh"><h3>${CATS[k]}<span>${rows.length} คำสั่ง</span></h3><div><button type="button" class="gcp" data-k="${k}">คัดลอกทั้งหมวด</button>${rows.some(x=>!x.solo)?`<button type="button" class="gadd" data-k="${k}">ใส่ทั้งหมวดลงสคริปต์</button>`:''}</div></div><div class="grid">${rows.map(card).join('')}</div></section>`}).join('');
+  $('#list').innerHTML=h||'<p class="empty">ไม่พบคำสั่งที่ตรงกับคำค้น</p>';
+  renderScript();
+}
+function cline(x){const t=`# ${x.t}${x.a?' [Admin]':''}`;return x.m?`${t} (รันแยก: ลบ # หน้าบรรทัดเมื่อจะใช้)\n${x.c.split('\n').map(l=>'# '+l).join('\n')}`:`${t}\n${x.c}`}
+function block(k,rows){return `# ==================== ${CATS[k]} ====================\n\n`+rows.map(cline).join('\n\n')}
+const NOTE='# อย่าวางทั้งหมดรันในครั้งเดียว ให้คัดลอกเฉพาะคำสั่งที่ต้องการไปรัน\n# บรรทัดที่มี [Admin] ต้องเปิด PowerShell แบบ Run as administrator\n\n';
+function renderSym(){
+  $('#symlist').innerHTML=SYM.map(y=>`<button type="button" data-s="${y.id}" aria-pressed="${S.sym===y.id}">${esc(y.n)}</button>`).join('');
+  const y=SYM.find(z=>z.id===S.sym)||SYM[0];const rows=y.ids.map(i=>C.find(c=>c.id===i));
+  $('#sympanel').innerHTML=`<div class="sh"><h3>${esc(y.n)}</h3><p>${esc(y.d)}</p><div class="sb"><button type="button" class="solid" id="symcp">คัดลอกทั้งชุด</button>${rows.some(x=>!x.solo)?'<button type="button" id="symadd">ใส่ชุดนี้ลงสคริปต์</button>':''}<button type="button" id="symlk">คัดลอกลิงก์อาการนี้</button></div></div>
+<ol class="steps">${rows.map(x=>`<li><div><h4>${esc(x.t)} ${x.a?'<span class="tag a">Admin</span>':''}${x.r?' <span class="tag">รีสตาร์ท</span>':''}${x.m?' <span class="tag">รันแยก</span>':''}</h4><p>${esc(x.d)}</p><pre><code>${esc(x.c)}</code></pre></div><button type="button" class="cp" data-id="${x.id}">คัดลอก</button></li>`).join('')}</ol>`;
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('cmd-')&&C.some(c=>c.id===h.slice(4))){
+    S.cat='all';S.q='';$('#q').value='';renderCats();renderList();
+    const el=document.getElementById(h);if(el){const go=()=>el.scrollIntoView({block:'center',behavior:'instant'});go();document.fonts?.ready.then(()=>setTimeout(go,60));el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2600)}
+  }else if(h.startsWith('sym-')&&SYM.some(y=>y.id===h.slice(4))){S.sym=h.slice(4);renderSym();const go=()=>$('#symptoms').scrollIntoView({behavior:'instant'});go();document.fonts?.ready.then(()=>setTimeout(go,60))}
+}
+function renderGroups(){
+  $('#groups').innerHTML=G.map(g=>`<div><h3>${esc(g.g)}</h3>${g.items.map(i=>`<div class="row"><b>${esc(i.n)}</b><span>${esc(i.d)} · <small>${esc(new URL(i.u).hostname.replace(/^www\./,''))}</small></span><a href="${esc(i.u)}" target="_blank" rel="noopener">เปิดเว็บ ↗</a></div>`).join('')}</div>`).join('');
+}
+function renderKeys(){$('#bootkeys').innerHTML=KEYS.map(k=>`<tr>${k.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}
+const kb=a=>a.map(k=>`<kbd>${esc(k)}</kbd>`).join('<i>+</i>');
+function renderKeys2(){
+  const q=($('#kq').value||'').trim().toLowerCase();const m=x=>!q||(x[0].join(' ')+' '+x[1]).toLowerCase().includes(q);
+  $('#top6').innerHTML=q?'':TOP.map(t=>`<div class="kc"><div class="kk">${kb(t[0])}</div><b>${esc(t[1])}</b><span>${esc(t[2])}</span></div>`).join('');
+  const h=SK.map(g=>{const r=g.k.filter(x=>m(x)||g.g.toLowerCase().includes(q));return r.length?`<div><h3>${esc(g.g)}</h3>${r.map(x=>`<div class="kr"><div class="kk">${kb(x[0])}</div><p>${esc(x[1])}${x[2]?' <span class="tag">Windows 11</span>':''}</p></div>`).join('')}</div>`:''}).join('');
+  $('#kgroups').innerHTML=h||'<p class="empty">ไม่พบปุ่มลัดที่ตรงกับคำค้น</p>';
+}
+function renderApps(){
+  $('#apps').innerHTML=APPS.map(([n,id,c])=>`<label><input type="checkbox" value="${esc(id)}" ${S.apps.includes(id)?'checked':''}><span>${esc(n)}<em>${esc(c)}</em></span></label>`).join('');
+  renderWg();
+}
+function wgText(){return S.apps.map(id=>`winget install --id ${id} -e --accept-source-agreements --accept-package-agreements`).join('\n')}
+function renderWg(){
+  $('#wgout').innerHTML=S.apps.length?'<span class="cm"># ติดตั้งโปรแกรมที่เลือก</span>\n'+esc(wgText()):'<span class="cm"># ติ๊กโปรแกรมทางซ้ายเพื่อสร้างคำสั่ง</span>';
+  $('#wcount').textContent=S.apps.length?`${S.apps.length} โปรแกรม`:'';
+  $('#wall').textContent=S.apps.length===APPS.length?'ไม่เลือกเลย':'เลือกทั้งหมด';
+}
+
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+async function copy(text,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy')}catch(e2){}ta.remove();
+  }
+  if(ok){toast(text.startsWith('https://')?'คัดลอกลิงก์แล้ว ส่งให้เพื่อนได้เลย':'คัดลอกแล้ว ไปวางใน PowerShell ได้เลย');if(btn){const o=btn.textContent;btn.textContent='คัดลอกแล้ว ✓';setTimeout(()=>btn.textContent=o,1500)}}
+  else toast('คัดลอกอัตโนมัติไม่ได้ ลากคลุมข้อความแล้วกด Ctrl+C');
+}
+
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sel=PRESETS[b.dataset.p].slice();save();renderScript()});
+$('#clr').addEventListener('click',()=>{S.sel=[];save();renderScript()});
+$('#cps').addEventListener('click',e=>{if(!S.sel.length){toast('ยังไม่ได้เลือกคำสั่ง');return}copy(scriptText(),e.currentTarget)});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cat=b.dataset.c;renderCats();renderList()});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
+$('#symlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sym=b.dataset.s;renderSym()});
+$('#sympanel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const y=SYM.find(z=>z.id===S.sym);const rows=y.ids.map(i=>C.find(c=>c.id===i));
+  if(b.id==='symcp')copy(`# แก้อาการ: ${y.n}\n# ทำทีละขั้นจากบนลงล่าง ลองใช้งานดูหลังแต่ละขั้น\n`+NOTE+rows.map(cline).join('\n\n'),b);
+  else if(b.id==='symadd'){S.sel=rows.filter(x=>!x.solo).map(x=>x.id);save();renderScript();toast(`ตั้งสคริปต์ด้านบนเป็นชุด “${y.n}” แล้ว`)}
+  else if(b.id==='symlk')copy(BASE+'#sym-'+y.id,b);
+  else if(b.classList.contains('cp'))copy(C.find(c=>c.id===b.dataset.id).c,b);
+});
+$('#kq').addEventListener('input',renderKeys2);
+addEventListener('claude:export',e=>e.detail.setRows('#kgroups',SK.flatMap(g=>g.k.map(x=>({'หมวด':g.g,'ปุ่มลัด':x[0].join(' + '),'ทำอะไร':x[1],'เฉพาะ Windows 11':x[2]?'ใช่':''})))));
+$('#cpall').addEventListener('click',e=>copy('# คำสั่ง Windows ทั้งหมด แยกตามหมวด\n'+NOTE+Object.keys(CATS).filter(k=>k!=='all').map(k=>block(k,C.filter(x=>x.cat===k))).join('\n\n\n'),e.currentTarget));
+$('#list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('gcp')){copy(NOTE+block(b.dataset.k,vis(b.dataset.k)),b);return}
+  if(b.classList.contains('gadd')){const ids=vis(b.dataset.k).filter(x=>!x.solo).map(x=>x.id);S.sel=[...S.sel,...ids.filter(i=>!S.sel.includes(i))];save();renderScript();toast(`ใส่ ${ids.length} คำสั่งลงสคริปต์ด้านบนแล้ว`);return}
+  const x=C.find(c=>c.id===b.dataset.id);
+  if(b.classList.contains('lk')){copy(BASE+'#cmd-'+x.id,b);return}
+  if(b.classList.contains('cp'))copy(x.c,b);
+  else{S.sel=S.sel.includes(x.id)?S.sel.filter(i=>i!==x.id):[...S.sel,x.id];save();renderScript();if(S.sel.includes(x.id))toast('ใส่ในสคริปต์ด้านบนแล้ว')}
+});
+$('#apps').addEventListener('change',e=>{const v=e.target.value;S.apps=e.target.checked?[...S.apps,v]:S.apps.filter(i=>i!==v);save();renderWg()});
+$('#wall').addEventListener('click',()=>{S.apps=S.apps.length===APPS.length?[]:APPS.map(a=>a[1]);save();renderApps()});
+$('#cpw').addEventListener('click',e=>{if(!S.apps.length){toast('ยังไม่ได้เลือกโปรแกรม');return}copy(wgText(),e.currentTarget)});
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(x=>({'หมวด':CATS[x.cat],'คำสั่ง':x.t,'รายละเอียด':x.d,'ต้องใช้ Admin':x.a?'ใช่':'ไม่','รีสตาร์ท':x.r?'ใช่':'ไม่','โค้ด':x.c}))));
+
+function start(d){
+  const sel=d?.sel||store.get('sel'),apps=d?.apps||store.get('apps');
+  if(Array.isArray(sel))S.sel=sel.filter(i=>C.some(c=>c.id===i));
+  if(Array.isArray(apps))S.apps=apps.filter(i=>APPS.some(a=>a[1]===i));
+  if(d?.cat&&CATS[d.cat])S.cat=d.cat;
+  if(d?.sym&&SYM.some(y=>y.id===d.sym))S.sym=d.sym;
+  if(typeof d?.q==='string'){S.q=d.q;$('#q').value=d.q}
+  renderKeys();renderKeys2();renderSym();renderCats();renderList();renderGroups();renderApps();
+  route();
+}
+addEventListener('hashchange',route);
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
